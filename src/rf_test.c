@@ -180,11 +180,12 @@ static int rf_test_ble_identity(const struct shell *sh)
     if (count > 0) {
         char addr_str[BT_ADDR_LE_STR_LEN];
         bt_addr_le_to_str(&addrs[0], addr_str, sizeof(addr_str));
-        shell_print(sh, "RESULT|rf_ble_id|P|1|||bool|%lld|addr=%s_device=%08X%08X",
-                    dur, addr_str, did1, did0);
+        int id_fields = (count > 0) + (did0 != 0 || did1 != 0);
+        shell_print(sh, "RESULT|rf_ble_id|P|%d|1|3|fields|%lld|addr=%s_device=%08X%08X",
+                    id_fields, dur, addr_str, did1, did0);
         return 0;
     }
-    shell_print(sh, "RESULT|rf_ble_id|F|0|||bool|%lld|no_identity", dur);
+    shell_print(sh, "RESULT|rf_ble_id|F|0|1|3|fields|%lld|no_identity", dur);
     return -1;
 }
 
