@@ -55,7 +55,7 @@ FAIL        := $(RED)✗$(RESET)
 WARN        := $(YELLOW)!$(RESET)
 
 .PHONY: doctor setup build rebuild flash flash-app flash-net test \
-        monitor recover reset erase size clean all help
+        monitor recover reset erase size clean all help mirror
 
 # ─── Doctor ───────────────────────────────────────────────────────────
 
@@ -348,3 +348,11 @@ help:
 	@echo "  UART_DEV=COM3           Override UART device (Windows: COMx)"
 	@echo "  UART_TERM=putty         Override serial terminal program"
 	@echo ""
+
+# ─── Mirror ──────────────────────────────────────────────────────────
+
+mirror: ## Push to GitHub mirror
+	@git remote get-url github >/dev/null 2>&1 || git remote add github https://github.com/ANandFactory/omi-rf-firmware.git
+	git push github --all
+	git push github --tags
+	@echo "✓ Mirrored to github.com/ANandFactory/omi-rf-firmware"
